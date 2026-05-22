@@ -1,0 +1,14 @@
+services:
+  zeppelin:
+    image: apache/zeppelin:0.12.0
+    container_name: zeppelin
+    ports:
+      - "8080:8080"
+    environment:
+      ZEPPELIN_IN_DOCKER: "true"
+      ZEPPELIN_LOG_DIR: /logs
+      ZEPPELIN_NOTEBOOK_DIR: /notebook
+    volumes:
+      - ./logs:/logs
+      - ./notebook:/notebook
+    restart: unless-stopped
